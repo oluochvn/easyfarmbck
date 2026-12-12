@@ -1,0 +1,21 @@
+app.post("/login", (req, res) => {
+    const { email, password } = req.body;
+
+    const exist = users.find(user => user.email === email);
+
+    if (!exist) {
+        return res.status(404).json({
+            message: "User not found"
+        });
+    }
+
+    if (exist.password !== password) {
+        return res.status(401).json({
+            message: "Incorrect password"
+        });
+    }
+
+    res.status(200).json({
+        message: "Login successful"
+    });
+});
